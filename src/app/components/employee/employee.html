@@ -1,0 +1,97 @@
+<div class="container-fluid">
+  <div class="row p-3 bg-info">
+    <div class="col-6">
+      <h3>Employee List</h3>
+    </div>
+    <div class="col-6 text-end">
+      <button class="btn btn-warning" (click)="openModal()">Add Employee</button>
+    </div>
+  </div>
+
+  @if(employeeList && employeeList.length > 0) {
+    <table class="table table-bordered table-striped text-start">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Mobile</th>
+          <th>Age</th>
+          <th>Salary</th>
+          <th>Status</th>
+          <th class="text-center">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of employeeList">
+          <td>{{ item.name | uppercase }}</td>
+          <td>{{ item.email }}</td>
+          <td>{{ item.mobile }}</td>
+          <td>{{ item.age }}</td>
+          <td>{{ item.salary }}</td>
+          <td>{{ item.status ? 'Active' : 'Inactive' }}</td>
+          <td class="text-center">
+            <button class="btn btn-primary me-1" (click)="onEdit(item)">Edit</button>
+            <button class="btn btn-danger" (click)="onDelete(item.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  }
+  @else {
+    <h4 class="text-center p-5">Employee Not Found</h4>
+  }
+</div>
+
+<!-- Modal -->
+<div class="modal" id="myModal" #myModal>
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <!-- Modal Header -->
+      <div class="modal-header bg-info">
+        @if(employeeForm.value.id != 0) {
+          <h4 class="modal-title">Update Employee</h4>
+        }
+        @else {
+          <h4 class="modal-title">Add Employee</h4>
+        }
+        <button type="button" class="btn-close" (click)="closeModal()"></button>
+      </div>
+
+      <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+        <div class="modal-body">
+          <div class="mb-2">
+            <input type="text" formControlName="name" class="form-control" placeholder="Name">
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-2">
+              <input type="text" formControlName="email" class="form-control" placeholder="Email">
+            </div>
+            <div class="col-md-6 mb-2">
+              <input type="text" formControlName="mobile" class="form-control" placeholder="Mobile">
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-6 mb-2">
+              <input type="number" formControlName="age" class="form-control" placeholder="Age">
+            </div>
+            <div class="col-md-6 mb-2">
+              <input type="number" formControlName="salary" class="form-control" placeholder="Salary">
+            </div>
+          </div>
+          <div class="form-check">
+            <input type="checkbox" formControlName="status" class="form-check-input">
+            <label class="form-check-label">Active?</label>
+          </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="modal-footer">
+          <button type="submit" [disabled]="employeeForm.invalid" class="btn btn-primary">
+            {{ employeeForm.value.id === 0 ? 'Save' : 'Update' }}
+          </button>
+          <button type="button" class="btn btn-danger" (click)="closeModal()">Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
